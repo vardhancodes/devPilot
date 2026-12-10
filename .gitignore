@@ -1,1 +1,5 @@
-backend/src/main/resources/application.properties
+# Local secret overrides
+backend/src/main/resources/application-local.properties
+.env
+.env.local
+*.log

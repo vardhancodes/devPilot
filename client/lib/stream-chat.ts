@@ -43,6 +43,14 @@ export async function streamChatMessage(
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  let doneCalled = false;
+
+  const markDone = () => {
+    if (!doneCalled) {
+      doneCalled = true;
+      handlers.onDone?.();
+    }
+  };
 
   while (true) {
     const { done, value } = await reader.read();
@@ -72,13 +80,19 @@ export async function streamChatMessage(
 
       try {
         if (event === "token") {
-          handlers.onToken?.(JSON.parse(data) as string);
+          let tokenStr = data;
+          try {
+            tokenStr = JSON.parse(data) as string;
+          } catch {
+            // Raw token fallback
+          }
+          handlers.onToken?.(tokenStr);
         } else if (event === "user_message") {
           handlers.onUserMessage?.(JSON.parse(data) as ChatMessage);
         } else if (event === "assistant_message") {
           handlers.onAssistantMessage?.(JSON.parse(data) as ChatMessage);
         } else if (event === "done") {
-          handlers.onDone?.();
+          markDone();
         }
       } catch (err) {
         handlers.onError?.(
@@ -88,5 +102,5 @@ export async function streamChatMessage(
     }
   }
 
-  handlers.onDone?.();
+  markDone();
 }

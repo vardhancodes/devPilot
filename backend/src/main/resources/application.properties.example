@@ -1,0 +1,37 @@
+spring.application.name=devpilot-backend
+server.port=8080
+
+# Session & Cookie Configuration
+server.servlet.session.cookie.name=DEVPILOT_SESSION
+server.servlet.session.cookie.http-only=true
+server.servlet.session.cookie.same-site=lax
+
+# Database Configuration (matches docker-compose.yml)
+spring.datasource.url=${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/devpilot}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME:postgres}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:postgres}
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.jpa.hibernate.ddl-auto=${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# App Configuration
+app.frontend-url=${APP_FRONTEND_URL:http://localhost:3000}
+app.cors.allowed-origins=${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000}
+app.token-encryptor-password=${APP_TOKEN_ENCRYPTOR_PASSWORD:devpilot-secret-token-key-2026}
+app.token-encryptor-salt=${APP_TOKEN_ENCRYPTOR_SALT:5c0744940b5c369b}
+app.github.api-delay-ms=${APP_GITHUB_API_DELAY_MS:50}
+app.indexing.chunk-size=${APP_INDEXING_CHUNK_SIZE:800}
+app.indexing.max-file-bytes=${APP_INDEXING_MAX_FILE_BYTES:102400}
+
+# Spring Security OAuth2 GitHub Registration
+spring.security.oauth2.client.registration.github.client-id=${GITHUB_CLIENT_ID:placeholder-github-client-id}
+spring.security.oauth2.client.registration.github.client-secret=${GITHUB_CLIENT_SECRET:placeholder-github-client-secret}
+spring.security.oauth2.client.registration.github.scope=read:user,repo
+
+# Spring AI OpenAI Configuration
+spring.ai.openai.api-key=${OPENAI_API_KEY:sk-placeholder-api-key}
+
+# Spring AI Vector Store pgvector
+spring.ai.vectorstore.pgvector.index-type=HNSW
+spring.ai.vectorstore.pgvector.distance-type=COSINE_DISTANCE
+spring.ai.vectorstore.pgvector.dimensions=1536
